@@ -27,6 +27,11 @@ Runs on a Wayland desktop with glibc 2.39+. Release packages bundle FFmpeg and
 libheif; desktop integration uses `xdg-desktop-portal`.
 Looks its best on COSMIC DE (with frosted glass effect support)
 
+## AI Use Disclaimer
+
+Created with the help of AI Agents.
+However, large AI Generated PRs are not going to be merged.
+
 ## Licence
 
 GPL-3.0-or-later
