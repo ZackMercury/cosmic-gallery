@@ -30,7 +30,7 @@ Looks its best on COSMIC DE (with frosted glass effect support)
 ## AI Use Disclaimer
 
 Created with the help of AI Agents.
-However, large AI Generated PRs are not going to be merged.
+Contributions are welcome. However, large AI Generated PRs are not going to be merged.
 
 ## Licence
 
