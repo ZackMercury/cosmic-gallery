@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=COSMIC Gallery
+GenericName=Photo and Video Gallery
+Comment=Browse photos and videos by month
+Exec=@EXEC@ %U
+TryExec=@EXEC@
+Icon=com.dreamingmadness.CosmicGallery
+Terminal=false
+Categories=Graphics;Photography;Viewer;
+Keywords=photos;videos;gallery;pictures;media;
+StartupNotify=true
+StartupWMClass=com.dreamingmadness.CosmicGallery

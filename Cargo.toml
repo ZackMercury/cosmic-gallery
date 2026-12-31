@@ -1,0 +1,63 @@
+[package]
+name = "cosmic-gallery"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+rev = "c1897c01aa8a25776ceadeddcb161bb59ccffd79"
+default-features = false
+# a11y is disabled: it crashes the file chooser dialog (see cosmic-files TODO)
+# "wayland" enables libcosmic's Wayland popup menus (the context menu needs it).
+features = ["winit", "tokio", "rfd", "wayland", "wgpu"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "exr", "gif", "tiff", "ico", "tga", "qoi", "pnm", "hdr"] }
+# AVIF decoding is skipped: avif-decode's x86 path pulls rav1d with default
+# asm features, which requires nasm. nasm is not installed and sudo is
+# unavailable this session, so AVIF files are scanned but shown as metadata
+# only (dimensions, format) without thumbnail decoding.
+exr = "1"
+# EXIF capture dates (JPEG, TIFF, PNG eXIf, WebP, HEIF/HEIC, AVIF).
+kamadak-exif = "0.6"
+# libheif is loaded at runtime (dlopen) for HEIF/HEIC/AVIF pixels; no headers needed.
+libloading = "0.8"
+# localtime_r: converts absolute file/video timestamps to local wall-clock time.
+libc = "0.2"
+url = "2"
+# PIN hashing for censored files. Same version as Cargo.lock.
+sha2 = "0.11.0"
+# Moves files to the Trash (freedesktop spec, pure Rust; replaces `gio trash`).
+trash = "5"
+# HTTPS for map tiles (pure Rust TLS; replaces `curl`).
+# Opens files with the desktop's default app through the XDG desktop portal.
+ashpd = "0.11.1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+# Calendar picker in the "Change timestamp" dialog (libcosmic's calendar widget).
+# Same version as Cargo.lock.
+jiff = "0.2"
+# Direct tokio dependency: thumbnail decoding runs on tokio's blocking pool
+# (spawn_blocking), never on the single-worker UI executor. The lockfile pins
+# 1.53.1; the "rt" feature unifies with libcosmic's tokio feature set.
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+# Search engine support: base64 image payloads for Gemma, and gzip decoding
+# for the downloaded llama.cpp runtime archive. Same versions as Cargo.lock.
+base64 = "0.22.1"
+flate2 = "1.1.10"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# This crate's own code is optimised too in dev builds. Generic image
+# operations (resize, crop) are compiled into this crate, so without this
+# every decode runs unoptimised and starves the UI thread.
+[profile.dev.package.cosmic-gallery]
+opt-level = 3
