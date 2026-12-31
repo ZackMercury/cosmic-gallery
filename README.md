@@ -1,6 +1,6 @@
 # COSMIC Gallery
 
-
+<img width="1265" height="752" alt="image" src="https://github.com/user-attachments/assets/e6a35342-f38d-40df-a1f9-e09c0f4fb857" />
 
 A photo and video gallery for the COSMIC desktop on Wayland. It scans your
 chosen folders, groups media by capture month, and displays it in a fast
